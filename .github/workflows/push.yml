@@ -1,29 +1,29 @@
-name: Build and Push Docker Image
+# name: Build and Push Docker Image
 
-on:
-  push:
-    branches:
-      - master
-  pull_request:
-    branches:
-      - master
+# on:
+#   push:
+#     branches:
+#       - master
+#   pull_request:
+#     branches:
+#       - master
 
-jobs:
-  build-and-push-image:
-    if: github.ref == 'refs/heads/master'
-    runs-on: athena-runner
-    permissions:
-      contents: read
-      packages: write
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v2
+# jobs:
+#   build-and-push-image:
+#     if: github.ref == 'refs/heads/master'
+#     runs-on: athena-runner
+#     permissions:
+#       contents: read
+#       packages: write
+#     steps:
+#       - name: Checkout code
+#         uses: actions/checkout@v2
 
-      - name: Log in to GitHub Packages
-        run: echo "${{ secrets.GIT_TOKEN }}" | docker login ghcr.io -u "${{ secrets.REPOSITORY_OWNER }}" --password-stdin
+#       - name: Log in to GitHub Packages
+#         run: echo "${{ secrets.GIT_TOKEN }}" | docker login ghcr.io -u "${{ secrets.REPOSITORY_OWNER }}" --password-stdin
 
-      - name: Build Docker image
-        run: docker build -t ghcr.io/{{ secrets.REPOSITORY_OWNER }}/customer-dashboard-backend:latest .
+#       - name: Build Docker image
+#         run: docker build -t ghcr.io/{{ secrets.REPOSITORY_OWNER }}/customer-dashboard-backend:latest .
 
-      - name: Push Docker image to GitHub Packages
-        run: docker push ghcr.io/{{ secrets.REPOSITORY_OWNER }}/customer-dashboard-backend:latest
+#       - name: Push Docker image to GitHub Packages
+#         run: docker push ghcr.io/{{ secrets.REPOSITORY_OWNER }}/customer-dashboard-backend:latest
