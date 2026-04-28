@@ -1,0 +1,36 @@
+services:
+  user-management-db:
+    image: postgres:17
+    container_name: user-management-db
+    restart: always
+    environment:
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME}
+    ports:
+      - "${DB_PORT}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./postgres-init:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $DB_USER -d $DB_NAME"]
+      interval: 2s
+      timeout: 2s
+      retries: 2
+
+  user-management-backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    container_name: user-management-backend
+    env_file:
+      - .env
+    volumes:
+      - .:/app
+    ports:
+      - "${PORT}:${PORT}"
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+    driver: local
