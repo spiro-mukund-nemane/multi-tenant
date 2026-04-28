@@ -1,4 +1,4 @@
-# Customer Dashboard - api key usage
+# Multi-Tenant Auth & Permission System
 
 To install dependencies:
 
